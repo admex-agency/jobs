@@ -1,1 +1,615 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fa">
+  <meta name="description" content="Business Growthledge Together là chương trình đồng hành chuyên môn của admeX Creative Media Agency (VCCorp) dành riêng cho một số khách hàng chiến lược. Phiên bản Nam Long tập trung vào AI Search, PR GEO và Luvi Customer Intelligence.">
+  <title>Business Growthledge Together · Nam Long</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..800&amp;display=swap" rel="stylesheet">
+  <style>
+    /* Nền tảng thị giác, kiểu chữ và bố cục */
+    :root {
+      color-scheme: light;
+      --red: #d71920;
+      --red-dark: #9e0b22;
+      --ink: #1a1d20;
+      --body: #4a5568;
+      --canvas: #f8f9fa;
+      --line: #e3e6ec;
+      --rose: #fff0f1;
+      --silver: #eef2f6;
+      --radius: 28px;
+      --page: 1200px;
+      --gutter: clamp(18px, 4.4vw, 64px);
+      --shadow: 0 8px 32px rgba(227, 24, 55, .06), 0 2px 8px rgba(0, 0, 0, .03);
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: "Google Sans Flex", system-ui, sans-serif;
+      font-size: 1rem;
+      font-optical-sizing: auto;
+      line-height: 1.6;
+    }
+    h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+    h1, h2, h3 { font-weight: 650; letter-spacing: -.025em; line-height: 1.16; }
+    h1 { font-size: clamp(2.25rem, 5.05vw, 4.75rem); }
+    h2 { font-size: clamp(1.95rem, 3.5vw, 3.5rem); }
+    h3 { font-size: clamp(1.25rem, 2.1vw, 2rem); }
+    p { color: var(--body); }
+    a { color: inherit; text-decoration: none; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--red-dark); outline-offset: 4px; }
+    :target { scroll-margin-block-start: 24px; }
+    .shell { width: min(var(--page), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+    .section { padding-block: clamp(60px, 8vw, 112px); }
+    .label {
+      color: var(--red-dark);
+      font-size: .75rem;
+      font-weight: 720;
+      letter-spacing: .095em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .glass {
+      background: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(255, 255, 255, .88);
+      border-radius: var(--radius);
+      box-shadow: inset 1px 2px 1px rgba(255, 255, 255, .85), var(--shadow);
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .glass {
+        background: rgba(255, 255, 255, .65);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        backdrop-filter: blur(20px) saturate(180%);
+      }
+    }
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 100%;
+      padding: 11px 19px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: var(--red);
+      color: white;
+      font-weight: 650;
+      line-height: 1.35;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 180ms, color 180ms, border-color 180ms;
+    }
+    .button:hover { background: var(--red-dark); }
+    .arrow { flex: 0 0 auto; font-size: 1.17em; }
+    .skip { position: fixed; z-index: 10; top: 12px; left: 12px; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+
+    /* Điều hướng và hero */
+    .masthead { background: #fff; border-bottom: 1px solid var(--line); }
+    .masthead-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .wordmark { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: .93rem; font-weight: 730; letter-spacing: -.025em; }
+    .wordmark::before {
+      content: "";
+      width: 21px;
+      height: 21px;
+      flex: 0 0 21px;
+      border: 1px solid #f5959d;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #ffabb1, #e31837 65%, #a90b26);
+      box-shadow: inset 1px 1px 1px #ffd9dc, 0 4px 10px #d719202d;
+    }
+    .masthead .wordmark { width: clamp(170px, 23vw, 286px); max-width: 100%; }
+    .masthead .wordmark::before { display: none; }
+    .masthead .wordmark img { display: block; width: 100%; height: auto; }
+    .site-nav { display: flex; align-items: center; gap: clamp(12px, 2.6vw, 34px); }
+    .site-nav a { display: inline-flex; min-height: 44px; align-items: center; color: var(--body); font-size: .9rem; font-weight: 550; }
+    .site-nav a:hover, .site-nav a:last-child { color: var(--red-dark); }
+    .hero { padding-top: clamp(18px, 3.1vw, 40px); }
+    .hero-grid {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      align-items: center;
+      min-height: 610px;
+      border: 1px solid #fff;
+      border-radius: clamp(24px, 4vw, 44px);
+      background:
+        radial-gradient(ellipse at 85% 22%, #ffd8df, transparent 54%),
+        radial-gradient(ellipse at 70% 100%, #dde5ef, transparent 59%),
+        linear-gradient(120deg, #fff 18%, #fff5f6 74%, #f6eff4);
+      box-shadow: var(--shadow);
+    }
+    .hero-copy { position: relative; z-index: 1; padding: clamp(24px, 5.3vw, 76px) 0 clamp(26px, 5.3vw, 76px) clamp(24px, 5.3vw, 76px); }
+    .hero-tag { display: inline-flex; padding: 8px 12px; border-radius: 30px; margin-bottom: 23px; }
+    h1 span { color: var(--red-dark); display: block; }
+    .hero-question { max-width: 51ch; margin-top: 22px; color: var(--ink); font-size: clamp(1.05rem, 1.65vw, 1.25rem); font-weight: 550; }
+    .hero-intro { max-width: 54ch; margin-top: 13px; }
+    .hero .button { margin-top: 27px; }
+    .hero-art { position: relative; min-height: 375px; aspect-ratio: 1 / 1.11; margin: 15px 30px 15px 0; }
+    .art-orb {
+      position: absolute;
+      inset: 7% 3% 11% 4%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 23%, #fff 2%, #fff7f8 11%, #ffd2db 34%, #ee8294 57%, #d63d60 72%, #a81c42 100%);
+      box-shadow: inset -8px -14px 34px #a7184552, inset 9px 13px 25px #ffffffa8, 22px 36px 54px #b2194534;
+    }
+    .art-orbit {
+      position: absolute;
+      inset: 18% 0 23% -4%;
+      border-radius: 50%;
+      transform: rotate(-27deg);
+      border: 1px solid #fff;
+      box-shadow: 0 0 0 7px #ffffff2c, inset 0 0 0 10px #ffffff26;
+    }
+    .art-stack {
+      position: absolute;
+      inset: 28% 3% 17% 13%;
+      display: grid;
+      grid-template-columns: .8fr 1.05fr .73fr;
+      align-items: end;
+      gap: 4%;
+      transform: rotate(-11deg);
+    }
+    .art-pane {
+      align-self: end;
+      height: var(--height);
+      border: 1px solid #ffffffdf;
+      border-radius: 25px 25px 12px 12px;
+      background:
+        repeating-linear-gradient(0deg, transparent 0 19px, #fff7 20px 21px),
+        linear-gradient(117deg, #fffdf9d9, #fff2f678 34%, #d9d9eb56 71%, #fff8f8a3);
+      box-shadow: inset 4px 2px 7px #fff8, inset -5px -4px 12px #d6315d23, 12px 20px 26px #8e113239;
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+    .art-pane:nth-child(1) { --height: 69%; }
+    .art-pane:nth-child(2) { --height: 100%; }
+    .art-pane:nth-child(3) { --height: 57%; }
+    .art-light {
+      position: absolute;
+      width: 12%;
+      aspect-ratio: 1;
+      inset: 13% 7% auto auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #fff, #ffe8ee 43%, #db496d);
+      box-shadow: 0 10px 18px #a51c3d42;
+    }
+
+    /* Bối cảnh thị trường */
+    .section-top { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 60px; align-items: end; margin-bottom: 35px; }
+    .section-top .label, .chapter-top .label { margin-bottom: 12px; }
+    .section-top > p { max-width: 58ch; padding-bottom: 3px; }
+    .shift { background: radial-gradient(ellipse at 80% 83%, #fce8ed, transparent 53%); }
+    .shift-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .shift-card { min-height: 224px; padding: clamp(20px, 2.6vw, 33px); }
+    .shift-card .index { display: block; color: #ad1634; font-size: 1rem; letter-spacing: .075em; font-variant-numeric: tabular-nums; font-weight: 650; margin-bottom: 19px; }
+    .shift-card h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); }
+    .shift-card p { margin-top: 9px; }
+
+    /* Cách thức tổ chức */
+    .meeting { background: radial-gradient(ellipse at 80% 83%, #fbeaf0, transparent 55%); }
+    .meeting .chapter-top > p { max-width: 76ch; margin-top: 12px; }
+    .meeting .chapter-top .meeting-lead { color: var(--ink); font-size: clamp(1.05rem, 1.7vw, 1.24rem); font-weight: 650; }
+    .meeting-card { padding: clamp(18px, 2.6vw, 30px); }
+    .meeting-card h3 { font-size: clamp(1.17rem, 1.8vw, 1.45rem); }
+    .meeting-card p { margin-top: 8px; }
+
+    /* Nội dung chia sẻ và minh họa AI Search / Luvi */
+    .topics { background: linear-gradient(148deg, #edf1f5, #fafbfc 42%, #fff1f3); }
+    .chapter-top { margin-bottom: 32px; }
+    .chapter-top h2 { max-width: 24ch; }
+    .topic { display: grid; grid-template-columns: minmax(0, 1.23fr) minmax(0, .82fr); gap: clamp(24px, 4vw, 62px); padding: clamp(22px, 4vw, 50px); align-items: center; }
+    .topic + .topic { margin-top: 16px; }
+    .topic--lead { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .topic--focus { background-color: rgba(255, 253, 253, .82); row-gap: clamp(22px, 3vw, 36px); }
+    .pr-intro {
+      grid-column: 1 / -1;
+      padding-bottom: clamp(16px, 2.5vw, 27px);
+      border-bottom: 1px solid #ecdfe5;
+    }
+    .pr-intro h3 { margin-top: 8px; }
+    .pr-intro > p:not(.label) { max-width: 75ch; margin-top: 10px; }
+    .pr-subtitle { font-size: clamp(1.23rem, 2.1vw, 1.7rem); }
+    .trust-note {
+      grid-column: 1 / -1;
+      padding: clamp(17px, 2.6vw, 29px);
+      border: 1px solid #f0d7df;
+      border-inline-start: 3px solid var(--red);
+      border-radius: 16px;
+      background: linear-gradient(124deg, rgba(255, 239, 243, .82), rgba(255, 255, 255, .74) 78%);
+      box-shadow: inset 0 1px 0 white;
+    }
+    .topic--lead { row-gap: clamp(20px, 3vw, 32px); }
+    .trust-note h4 {
+      margin: 0;
+      max-width: 43ch;
+      color: var(--ink);
+      font-size: clamp(1.2rem, 1.95vw, 1.58rem);
+      font-weight: 680;
+      line-height: 1.28;
+      letter-spacing: -.018em;
+    }
+    .trust-note p { max-width: 94ch; margin-top: 11px; }
+    .trust-note .trust-sources {
+      padding-top: 12px;
+      border-top: 1px solid #eadbe2;
+      font-size: .88rem;
+    }
+    .pr-compare { grid-column: 1 / -1; min-width: 0; }
+    .pr-compare h4 { margin: 0 0 13px; font-size: 1.1rem; line-height: 1.35; font-weight: 700; }
+    .pr-table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+    .pr-table th, .pr-table td { padding: 13px 15px; vertical-align: top; border-bottom: 1px solid #e9e2e7; }
+    .pr-table thead th { color: var(--ink); background: #f1eef2; font-weight: 700; }
+    .pr-table thead th:first-child { border-radius: 12px 0 0 0; }
+    .pr-table thead th:last-child { border-radius: 0 12px 0 0; background: #fbe7eb; color: var(--red-dark); }
+    .pr-table tbody th { width: 19%; color: var(--ink); font-weight: 650; }
+    .pr-table td { width: 40.5%; color: var(--body); }
+    .pr-table td:last-child { background: rgba(255, 240, 241, .48); }
+    .pr-mobile-label { display: none; }
+    .pr-example { margin-top: 18px; padding: 12px 15px; border-inline-start: 3px solid var(--red); background: #fff5f6; border-radius: 0 10px 10px 0; }
+    .pr-example strong { color: var(--ink); }
+    .topic h3 { margin-top: 8px; }
+    .topic-copy > p:not(.label) { margin-top: 12px; }
+    .topic--lead .topic-copy > p { margin: 0; }
+    .benefits { list-style: none; padding: 0; margin-top: 20px; }
+    .benefits li { padding-block: 12px; border-top: 1px solid #e7e3e8; }
+    .benefits li:last-child { padding-bottom: 0; }
+    .benefits strong { display: block; font-weight: 680; }
+    .benefits p { margin-top: 3px; }
+    .demo-frame {
+      display: grid;
+      gap: 12px;
+      align-content: center;
+      padding: clamp(12px, 2.3vw, 24px);
+      border: 1px solid white;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fce4e9, #f7f2f8 68%, #e8edf6);
+    }
+    .demo-ui { padding: clamp(14px, 2vw, 22px); border: 1px solid white; border-radius: 16px; background: #ffffffd9; box-shadow: var(--shadow); }
+    .demo-ui .ui-title { margin: 0 0 13px; color: var(--ink); font-size: .91rem; font-weight: 700; }
+    .ui-query { padding: 9px 11px; border: 1px solid #efd7dc; border-radius: 10px; background: #fff5f6; color: var(--ink); font-size: .85rem; line-height: 1.45; }
+    .ui-block { margin-top: 14px; }
+    .ui-block span { color: var(--body); font-size: .76rem; font-weight: 600; }
+    .ui-line { height: 6px; margin-top: 7px; border-radius: 6px; background: #eadce4; }
+    .ui-line--short { width: 68%; }
+    .ui-sources { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .ui-sources span { padding: 4px 8px; border: 1px solid #e8d9e1; border-radius: 40px; color: var(--red-dark); font-size: .72rem; }
+    .ui-tracks { display: grid; gap: 8px; list-style: none; padding: 0; }
+    .ui-tracks li { display: flex; gap: 9px; align-items: center; padding: 8px; border-radius: 9px; background: #f6f3f7; color: var(--ink); font-size: .82rem; }
+    .ui-tracks li::before { content: ""; display: block; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--red); }
+    figcaption { color: #4d4653; font-size: .75rem; text-align: center; }
+
+    /* Lịch trình */
+    .agenda-wrap { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.45fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+    .agenda-aside .label { margin-bottom: 12px; }
+    .duration { display: inline-block; margin-top: 15px; padding: 6px 12px; border-radius: 30px; background: #fce9ed; color: var(--red-dark); font-weight: 650; }
+    .timeline { padding: 6px clamp(16px, 2.9vw, 36px); list-style: none; }
+    .timeline li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 14px; padding-block: 20px; }
+    .timeline li + li { border-top: 1px solid var(--line); }
+    .timeline h3 { font-size: 1.12rem; line-height: 1.35; letter-spacing: -.012em; }
+    .timeline p { margin-top: 4px; font-size: .94rem; }
+    .timeline time { color: var(--red-dark); font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .timeline small { display: block; color: var(--body); font-size: .79rem; }
+
+    /* Bước tiếp theo và thông tin tổ chức */
+    .next-steps { padding-bottom: clamp(42px, 7vw, 86px); }
+    .next-steps-card {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+      gap: 16px clamp(20px, 4vw, 55px);
+      align-items: start;
+      padding: clamp(19px, 4vw, 44px);
+      background: linear-gradient(130deg, rgba(255, 238, 243, .7), rgba(255, 255, 255, .84));
+    }
+    .next-steps h2 { font-size: clamp(1.7rem, 3vw, 2.65rem); }
+    .next-steps ul { display: grid; gap: 8px; padding-inline-start: 1.15rem; color: var(--body); }
+    .next-steps li::marker { color: var(--red-dark); }
+    .site-footer { background: #fff; border-top: 1px solid var(--line); }
+    .footer-inner { padding-block: 27px 33px; display: grid; gap: 15px 30px; grid-template-columns: .85fr 2fr; align-items: start; }
+    .site-footer dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .site-footer dt { color: var(--ink); font-size: .86rem; font-weight: 700; }
+    .site-footer dd { color: var(--body); font-size: .88rem; overflow-wrap: anywhere; }
+    @media (max-width: 820px) {
+      .hero-grid { min-height: 0; }
+      .hero-art { min-height: 0; margin-right: 13px; }
+      .site-nav { gap: 12px; }
+      .section-top, .agenda-wrap, .next-steps-card { grid-template-columns: 1fr; }
+      .shift-grid { gap: 9px; }
+      .shift-card { padding: 16px; }
+    }
+    @media (max-width: 640px) {
+      .masthead-inner { min-height: 60px; }
+      .site-nav a:not(:last-child) { display: none; }
+      .site-nav a:last-child { font-size: .84rem; }
+      .masthead .wordmark { width: clamp(150px, 51vw, 215px); }
+      .wordmark { font-size: .83rem; }
+      .wordmark::before { width: 17px; height: 17px; flex-basis: 17px; border-radius: 5px; }
+      .hero-grid, .shift-grid, .topic, .topic--lead, .footer-inner { grid-template-columns: 1fr; }
+      .hero-copy { padding: 26px 20px 0; }
+      .hero-tag { font-size: .65rem; margin-bottom: 16px; }
+      .hero-question { margin-top: 16px; }
+      .hero-intro { margin-top: 10px; }
+      .hero .button { margin-top: 20px; }
+      .hero-art { width: min(70%, 265px); aspect-ratio: 1 / .79; margin: 5px auto 0; }
+      .art-stack { inset: 22% 10% 15% 19%; }
+      .art-pane { border-radius: 14px 14px 8px 8px; }
+      .art-orb { inset: 3% 14% 5% 14%; }
+      .pr-table, .pr-table tbody { display: block; }
+      .pr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .pr-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 10px; border-top: 1px solid #e9e2e7; }
+      .pr-table tbody th, .pr-table td { width: auto; padding: 6px 10px; border: 0; }
+      .pr-table tbody th { padding-top: 0; }
+      .pr-table td:last-child { border-radius: 8px; }
+      .pr-mobile-label { display: block; font-size: .85rem; font-weight: 680; color: var(--ink); }
+      .pr-table td:last-child .pr-mobile-label { color: var(--red-dark); }
+      .shift-card { min-height: 0; padding: 20px; }
+      .shift-card .index { margin-bottom: 8px; }
+      .section-top, .chapter-top { margin-bottom: 23px; }
+      .timeline li { grid-template-columns: 1fr; gap: 5px; padding-block: 16px; }
+      .timeline small { display: inline; margin-left: 8px; }
+      .site-footer dl { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip button" href="#noi-dung">Đến nội dung chính</a>
+  <header class="masthead" id="dau-trang">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="#dau-trang"><img src="admex-bgt-logo.webp" width="2047" height="460" alt="admeX Business Growthledge Together"></a>
+      <nav class="site-nav" aria-label="Điều hướng chương trình">
+        <a href="#chuyen-de">Nội dung chia sẻ</a>
+        <a href="#lich-trinh">Lịch trình</a>
+        <a href="luvi-ci-profile.html">LUVI CI Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="noi-dung">
+    <!-- 01. Hero / Thư mời -->
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-tag glass label">Business Growthledge Together | Dành riêng cho Brand Team Nam Long</p>
+          <h1 id="hero-title">Định vị thương hiệu bất động sản <span>trong kỷ nguyên AI Search</span></h1>
+          <p class="hero-question">Khi người mua hỏi AI về bất động sản, câu chuyện của Nam Long xuất hiện ra sao và được hiểu như thế nào?</p>
+          <p class="hero-intro"><strong>Business Growthledge Together</strong> là chương trình đồng hành chuyên môn của <strong>admeX Creative Media Agency (VCCorp)</strong>, dành riêng cho một số khách hàng chiến lược. Với Nam Long, nội dung được xây dựng quanh các ưu tiên của Brand Team trong kỷ nguyên AI Search, từ hiện diện thương hiệu qua <strong>PR GEO</strong> đến thấu hiểu thị trường và người mua với <strong>Luvi Customer Intelligence</strong>.</p>
+          <a class="button" href="#boi-canh">Khám phá nội dung chương trình <span class="arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orb"></div>
+          <div class="art-orbit"></div>
+          <div class="art-stack"><div class="art-pane"></div><div class="art-pane"></div><div class="art-pane"></div></div>
+          <div class="art-light"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Sự dịch chuyển trong cách tìm hiểu bất động sản -->
+    <section class="section shift" id="boi-canh" aria-labelledby="shift-title">
+      <div class="shell">
+        <div class="section-top">
+          <div>
+            <p class="label">Bối cảnh mới</p>
+            <h2 id="shift-title">Từ tìm thông tin đến hỏi AI để đối chiếu</h2>
+          </div>
+          <p>Trước khi đến nhà mẫu hoặc trao đổi với đội ngũ tư vấn, người mua có thể dùng AI để so sánh khu vực, chi phí, kết nối và tiện ích, rồi tìm nguồn để kiểm chứng thông tin về dự án hoặc chủ đầu tư. Khi hình ảnh AI ngày càng giống thật, người mua cũng cần biết đâu là hiện trạng, đâu là viễn cảnh.</p>
+        </div>
+        <div class="shift-grid">
+          <article class="glass shift-card">
+            <span class="index" aria-hidden="true">01</span>
+            <h3>Cơ hội được tham chiếu</h3>
+            <p>AI Search có thể tổng hợp thông tin từ nhiều nguồn. Khi dữ kiện rõ ràng và nhất quán, Nam Long có thêm cơ hội hiện diện trong những câu hỏi người mua đang cân nhắc.</p>
+          </article>
+          <article class="glass shift-card">
+            <span class="index" aria-hidden="true">02</span>
+            <h3>Uy tín tập đoàn, dữ kiện dự án</h3>
+            <p>Thông tin về chủ đầu tư tạo cơ sở để người mua đánh giá uy tín. Dữ kiện của từng dự án giúp họ tự cân nhắc mức độ phù hợp với nhu cầu sống.</p>
+          </article>
+          <article class="glass shift-card">
+            <span class="index" aria-hidden="true">03</span>
+            <h3>Mối quan tâm luôn dịch chuyển</h3>
+            <p>Diễn biến thị trường, hạ tầng và thông tin đang lan truyền có thể thay đổi điều người mua muốn kiểm chứng. Brand Team cần nhận ra những câu hỏi mới đủ sớm để phản hồi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Ba nội dung chia sẻ chính -->
+    <section class="section meeting" id="cach-thuc-to-chuc" aria-labelledby="meeting-title">
+      <div class="shell">
+        <div class="chapter-top">
+          <h2 id="meeting-title">Cách thức tổ chức</h2>
+          <p class="meeting-lead">Buổi gặp và trao đổi giữa đội ngũ VCCorp và Brand Team Nam Long</p>
+          <p>Trong <strong>2 giờ 30 phút</strong>, đội ngũ VCCorp chia sẻ góc nhìn về truyền thông bất động sản trong kỷ nguyên AI Search, minh họa cách ứng dụng PR GEO và demo Luvi Customer Intelligence. Brand Team Nam Long có thể đặt câu hỏi trong từng phần. Cuối buổi dành thời gian trao đổi sâu hơn về những vấn đề đội ngũ đang quan tâm.</p>
+        </div>
+        <div class="shift-grid">
+          <article class="glass meeting-card">
+            <h3>Chia sẻ góc nhìn</h3>
+            <p>Trao đổi về cách người mua tìm hiểu dự án qua AI Search và cách thương hiệu giữ niềm tin khi sử dụng nội dung do AI tạo.</p>
+          </article>
+          <article class="glass meeting-card">
+            <h3>Minh họa và demo</h3>
+            <p>Dùng một tình huống bất động sản để làm rõ PR GEO bổ sung giá trị gì cho PR. Demo cách Luvi dùng AI để đọc mối quan tâm, nhận diện ý định mua và cảnh báo rủi ro.</p>
+          </article>
+          <article class="glass meeting-card">
+            <h3>Trao đổi cùng Nam Long</h3>
+            <p>Cùng thảo luận về những câu hỏi Brand Team đang gặp và khả năng ứng dụng vào truyền thông thương hiệu hoặc dự án.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section topics" id="chuyen-de" aria-labelledby="topic-title">
+      <div class="shell">
+        <div class="chapter-top">
+          <p class="label">Nội dung chia sẻ</p>
+          <h2 id="topic-title">Brand Team Nam Long sẽ cùng trao đổi những gì?</h2>
+        </div>
+
+        <article class="glass topic topic--lead">
+          <div>
+            <p class="label">Tư duy chiến dịch &amp; nội dung thời AI</p>
+            <h3>Để câu chuyện thương hiệu gặp đúng câu hỏi của người mua</h3>
+          </div>
+          <div class="topic-copy">
+            <p>Chiến dịch có giá trị hơn khi điều Nam Long muốn kể cũng giúp người mua giải đáp điều họ đang cân nhắc. Phần chia sẻ làm rõ vai trò của website tập đoàn và dự án, báo chí và social trong việc giúp người mua tìm thông tin, hiểu bối cảnh và có nguồn để đối chiếu.</p>
+          </div>
+          <aside class="trust-note" aria-labelledby="trust-title">
+            <h4 id="trust-title">Niềm tin và cảm xúc trong nội dung bất động sản thời AI</h4>
+            <p>Khi hình ảnh và video có thể được tạo hoàn toàn bằng AI, điều gì giúp người mua tin vào trải nghiệm sống mà thương hiệu đang kể? Brand Team sẽ cùng trao đổi về vai trò của AI, hình ảnh thực tế và cảm xúc con người ở những điểm chạm quan trọng.</p>
+            <p class="trust-sources">Nguồn tham khảo: Journal of Advertising Research (2025), SAGE Open (2026) và Zillow Research (2026).</p>
+          </aside>
+        </article>
+
+        <article class="glass topic topic--focus">
+          <header class="pr-intro">
+            <p class="label">PR GEO</p>
+            <h3>Vai trò của PR trong tìm kiếm bất động sản bằng AI</h3>
+            <p>Khi người mua dùng AI để so sánh khu vực, tìm dự án phù hợp với gia đình hoặc kiểm tra tiện ích nào đã vận hành, câu trả lời có thể tổng hợp thông tin từ website dự án, báo chí và các nguồn công khai. <strong>PR GEO</strong> đưa những câu hỏi đó vào quá trình xây dựng tuyến bài PR, để thông tin về chủ đầu tư và dự án có thêm cơ hội được tìm thấy và tham chiếu.</p>
+          </header>
+          <div class="topic-copy">
+            <h4 class="pr-subtitle">PR GEO khác gì so với PR truyền thống?</h4>
+            <p>PR truyền thống giúp câu chuyện thương hiệu đến với độc giả qua báo chí. PR GEO bổ sung mục tiêu hiện diện trong câu trả lời AI, kể cả ở những câu hỏi người mua chưa gọi tên Nam Long hay dự án.</p>
+            <p>Với Brand Team Nam Long, giá trị bổ sung là cơ hội hiện diện ngay khi người mua cân nhắc, cùng khả năng theo dõi <strong>Nam Long được nhắc ở câu hỏi nào, được mô tả ra sao và AI dẫn nguồn nào</strong>.</p>
+          </div>
+          <figure class="demo-frame">
+            <div class="demo-ui" aria-hidden="true">
+              <p class="ui-title">AI Search</p>
+              <div class="ui-query">Ở TP.HCM, khu đô thị nào phù hợp cho gia đình có con nhỏ?</div>
+              <div class="ui-block">
+                <span>Câu trả lời tổng hợp</span>
+                <div class="ui-line"></div><div class="ui-line ui-line--short"></div>
+              </div>
+              <div class="ui-sources"><span>Website dự án</span><span>Bài phân tích</span></div>
+            </div>
+            <figcaption>Minh họa câu hỏi và nguồn tham chiếu trong AI Search</figcaption>
+          </figure>
+          <div class="pr-compare">
+            <h4 id="pr-compare-title">Cùng một tuyến PR, hai mục tiêu truyền thông</h4>
+            <table class="pr-table" aria-labelledby="pr-compare-title" role="table">
+              <thead role="rowgroup">
+                <tr role="row"><th scope="col" role="columnheader">Khía cạnh</th><th scope="col" role="columnheader">PR truyền thống</th><th scope="col" role="columnheader">PR GEO</th></tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="row" role="rowheader">Điểm xuất phát</th>
+                  <td role="cell"><strong class="pr-mobile-label" aria-hidden="true">PR truyền thống</strong>Thông điệp thương hiệu và góc tiếp cận phù hợp với độc giả của từng đầu báo.</td>
+                  <td role="cell"><strong class="pr-mobile-label" aria-hidden="true">PR GEO</strong>Câu hỏi người mua có thể đặt cho AI và dữ kiện Nam Long có thể cung cấp để trả lời.</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Vai trò của bài PR</th>
+                  <td role="cell"><strong class="pr-mobile-label" aria-hidden="true">PR truyền thống</strong>Truyền tải câu chuyện, giải thích bối cảnh và củng cố uy tín qua nguồn báo chí phù hợp.</td>
+                  <td role="cell"><strong class="pr-mobile-label" aria-hidden="true">PR GEO</strong>Bổ sung dữ kiện rõ nguồn, rõ thời điểm để thông tin có thể được tìm thấy và đối chiếu với nguồn chính thức khi AI tổng hợp câu trả lời.</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Cách đánh giá</th>
+                  <td role="cell"><strong class="pr-mobile-label" aria-hidden="true">PR truyền thống</strong>Độ phủ, chất lượng đầu báo và mức độ truyền tải thông điệp.</td>
+                  <td role="cell"><strong class="pr-mobile-label" aria-hidden="true">PR GEO</strong>Tỷ lệ được nhắc trong tập câu hỏi theo dõi, độ chính xác của ngữ cảnh và các nguồn AI dẫn lại.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="pr-example"><strong>Trong bất động sản.</strong> Với một tuyến bài về giá trị sống của khu đô thị, PR có thể làm rõ trải nghiệm cư dân. PR GEO khai thác thêm câu hỏi người mua có thể đặt cho AI, chẳng hạn tiện ích nào đã vận hành và kết nối hằng ngày ra sao, rồi bổ sung dữ kiện có thời điểm và nguồn xác nhận.</p>
+          </div>
+        </article>
+
+        <article class="glass topic">
+          <div class="topic-copy">
+            <p class="label">Giới thiệu và demo</p>
+            <h3>Luvi Customer Intelligence</h3>
+            <p>Demo cách <strong>AI đọc ngữ cảnh thảo luận, nhận diện ý định mua và phát hiện tín hiệu rủi ro</strong> từ dữ liệu thu thập đa nguồn. Brand Team có thể dùng bản tóm tắt và cảnh báo để xác định nội dung nào đáng khai thác, vấn đề nào cần xác minh trước.</p>
+            <ul class="benefits">
+              <li><strong>Đọc diễn biến thị trường và đối thủ</strong><p>AI phân nhóm chủ đề, thông điệp và sắc thái thảo luận. Brand Team có thể đối chiếu các chủ đề đang nổi lên và thị phần tiếng nói của Nam Long với các chủ đầu tư cùng phân khúc trong phạm vi nguồn theo dõi.</p></li>
+              <li><strong>Nhận diện mối quan tâm và ý định mua</strong><p>AI đọc ngữ cảnh để phân biệt người đang tìm hiểu khu vực, người đang so sánh dự án và người hỏi về giá, chính sách hoặc suất mua. Những câu hỏi lặp lại giúp đội ngũ xác định nội dung cần giải đáp.</p></li>
+              <li><strong>Ưu tiên tín hiệu rủi ro thương hiệu</strong><p>AI phát hiện mức tăng bất thường của thảo luận, đánh giá tín hiệu theo chủ đề, nguồn và tốc độ lan, rồi cảnh báo kèm thông tin để Brand Team xác minh và quyết định phản hồi.</p></li>
+            </ul>
+          </div>
+          <figure class="demo-frame">
+            <div class="demo-ui" aria-hidden="true">
+              <p class="ui-title">Luvi Customer Intelligence</p>
+              <ul class="ui-tracks">
+                <li>AI phân tích chủ đề và sắc thái</li>
+                <li>AI nhận diện ý định mua</li>
+                <li>AI phát hiện và cảnh báo rủi ro</li>
+              </ul>
+            </div>
+            <figcaption>Minh họa cách AI phân tích và ưu tiên tín hiệu</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. Agenda / Các mốc là thời lượng tương đối từ lúc bắt đầu -->
+    <section class="section" id="lich-trinh" aria-labelledby="agenda-title">
+      <div class="shell agenda-wrap">
+        <div class="agenda-aside">
+          <p class="label">Agenda</p>
+          <h2 id="agenda-title">Lịch trình dự kiến</h2>
+          <p class="duration">2 giờ 30 phút</p>
+        </div>
+        <ol class="timeline glass">
+          <li>
+            <div><time datetime="PT0M">00:00</time> – <time datetime="PT15M">00:15</time><small>15 phút</small></div>
+            <div><h3>Khai mạc và đặt vấn đề</h3><p>AI Search đang bổ sung gì vào cách người mua tìm hiểu bất động sản?</p></div>
+          </li>
+          <li>
+            <div><time datetime="PT15M">00:15</time> – <time datetime="PT45M">00:45</time><small>30 phút</small></div>
+            <div><h3>Tư duy Chiến dịch &amp; Niềm tin Nội dung thời AI</h3><p>Câu chuyện thương hiệu gặp câu hỏi người mua ở đâu &amp; ranh giới giữa AI với cảm xúc thật trong BĐS</p></div>
+          </li>
+          <li>
+            <div><time datetime="PT45M">00:45</time> – <time datetime="PT90M">01:30</time><small>45 phút</small></div>
+            <div><h3>Chia sẻ về PR GEO</h3><p>Đối chiếu với PR truyền thống qua một tình huống bất động sản và làm rõ giá trị bổ sung cho Brand Team.</p></div>
+          </li>
+          <li>
+            <div><time datetime="PT90M">01:30</time> – <time datetime="PT125M">02:05</time><small>35 phút</small></div>
+            <div><h3>Demo Luvi Customer Intelligence</h3><p>Theo dõi thị trường, nhận diện mối quan tâm của người mua và tín hiệu rủi ro thương hiệu.</p></div>
+          </li>
+          <li>
+            <div><time datetime="PT125M">02:05</time> – <time datetime="PT150M">02:30</time><small>25 phút</small></div>
+            <div><h3>Thảo luận mở cùng Nam Long</h3><p>Trao đổi về những chủ đề Brand Team đang quan tâm và khả năng ứng dụng vào công việc.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="next-steps shell" id="buoc-tiep-theo" aria-labelledby="next-steps-title">
+      <div class="glass next-steps-card">
+        <h2 id="next-steps-title">Bước tiếp theo</h2>
+        <ul>
+          <li>Thống nhất thời gian và địa điểm tổ chức.</li>
+          <li>Thống nhất agenda và thời lượng cho từng chuyên đề.</li>
+          <li>Brand Team Nam Long chia sẻ các chủ đề hoặc câu hỏi ưu tiên để admeX chuẩn bị nội dung và demo phù hợp.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cập nhật thông tin tổ chức dưới đây. -->
+  <footer class="site-footer" id="thong-tin-to-chuc">
+    <div class="shell footer-inner">
+      <a class="wordmark" href="#dau-trang">Business Growthledge Together</a>
+      <dl>
+        <div><dt>Thời gian dự kiến</dt><dd>Cập nhật sau</dd></div>
+        <div><dt>Địa điểm</dt><dd>Cập nhật sau</dd></div>
+        <div><dt>Đầu mối liên hệ</dt><dd>Cường / <a href="tel:+84906492844">+84 906 492 844</a></dd></div>
+      </dl>
+    </div>
+  </footer>
+
+</body>
+</html>
