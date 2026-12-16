@@ -13,7 +13,7 @@ if (faq) {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = String(pageIndex + 1);
-      button.setAttribute('aria-label', 'Trang ' + (pageIndex + 1));
+      button.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'Page ' : 'Trang ') + (pageIndex + 1));
       button.addEventListener('click', () => showPage(pageIndex));
       pagination.append(button);
       return button;
