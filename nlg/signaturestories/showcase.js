@@ -10,15 +10,13 @@
     const controls = showcase.querySelector('.showcase-controls');
     const position = controls.querySelector('.showcase-position');
     const clipName = showcase.querySelector('#showcase-clip-name');
-    const featureCard = showcase.querySelector('.showcase-card');
-    let player = featureCard.querySelector('iframe');
+    const player = showcase.querySelector('.showcase-card iframe');
+    const swipe = showcase.querySelector('.showcase-swipe');
+    const [outgoingCover, incomingCover] = swipe.querySelectorAll('img');
     const english = document.documentElement.lang === 'en';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const demoUrl = player.getAttribute('src');
-    let buffer = player.cloneNode();
-    let bufferReady = false;
-    let switching = false;
-    let pendingDirection;
+    let swiping = false;
+    let queuedDirection = 0;
     const sideCards = [...showcase.querySelectorAll('.showcase-side')];
     const prizeNames = english
       ? ['First Prize', 'Second Prize', 'Third Prize', 'Fourth Prize']
@@ -54,75 +52,46 @@
       });
     }
 
-    function expose(frame, active) {
-      frame.classList.toggle('showcase-buffer', !active);
-      frame.style.zIndex = active ? '1' : '0';
-      frame.tabIndex = active ? 0 : -1;
-      if (active) frame.removeAttribute('aria-hidden');
-      else frame.setAttribute('aria-hidden', 'true');
-    }
-
-    function markBuffered(event) {
-      if (event.currentTarget !== buffer) return;
-      bufferReady = true;
-      swapPlayer();
-    }
-
-    async function swapPlayer() {
-      if (switching || !bufferReady || pendingDirection === undefined) return;
-
-      const direction = pendingDirection;
-      pendingDirection = undefined;
-      bufferReady = false;
-      switching = true;
-      [player, buffer] = [buffer, player];
-      expose(player, true);
-      expose(buffer, false);
-      player.title = videoLabel();
-
-      if (direction && !reducedMotion.matches && typeof player.animate === 'function') {
-        const distance = Math.min(42, Math.round(featureCard.offsetWidth * .16)) * direction;
-        const duration = 270;
-        const easing = 'cubic-bezier(.22, 1, .36, 1)';
-        const incoming = player.animate(
-          [
-            { transform: 'translateX(' + distance + 'px)', opacity: .56 },
-            { transform: 'translateX(0)', opacity: 1 }
-          ],
-          { duration, easing }
-        );
-        const outgoing = buffer.animate(
-          [
-            { transform: 'translateX(0)', opacity: 1 },
-            { transform: 'translateX(' + -distance + 'px)', opacity: .7 }
-          ],
-          { duration, easing }
-        );
-        sideCards[direction === 1 ? 1 : 0].animate(
-          [
-            { transform: 'translateX(0)' },
-            { transform: 'translateX(' + -direction * 9 + 'px)', offset: .36 },
-            { transform: 'translateX(0)' }
-          ],
-          { duration, easing }
-        );
-        await Promise.allSettled([incoming.finished, outgoing.finished]);
+    async function animateSwipe(direction) {
+      if (swiping) {
+        queuedDirection = direction;
+        return;
       }
+      if (reducedMotion.matches || typeof swipe.animate !== 'function' ||
+          !outgoingCover.complete || !outgoingCover.naturalWidth ||
+          !incomingCover.complete || !incomingCover.naturalWidth) return;
 
-      // Reload the previous player after it is offscreen, so the next reel is buffered.
-      buffer.setAttribute('src', demoUrl);
-      switching = false;
+      swiping = true;
+      swipe.hidden = false;
+
+      const duration = 260;
+      const timing = { duration, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' };
+      const offset = percent => ({ transform: 'translate3d(' + percent + '%, 0, 0)' });
+      const animations = [
+        outgoingCover.animate([offset(0), offset(-100 * direction)], timing),
+        incomingCover.animate([offset(100 * direction), offset(0)], timing),
+        swipe.animate(
+          [{ opacity: 0 }, { opacity: 1, offset: .14 }, { opacity: 1, offset: .78 }, { opacity: 0 }],
+          { duration, easing: 'linear', fill: 'both' }
+        )
+      ];
+
+      await Promise.allSettled(animations.map(animation => animation.finished));
+      swipe.hidden = true;
+      animations.forEach(animation => animation.cancel());
+      swiping = false;
+      const queued = queuedDirection;
+      queuedDirection = 0;
+      if (queued) animateSwipe(queued);
     }
 
     function moveVideo(direction) {
       selectedClips[month] = wrap(selectedClips[month] + direction, clipCount);
       render();
-      pendingDirection = direction;
-      swapPlayer();
+      animateSwipe(direction);
     }
 
     function selectMonth(index, moveFocus = false) {
-      const changed = month !== index;
       month = index;
       tabs.forEach((tab, tabIndex) => {
         tab.setAttribute('aria-selected', String(tabIndex === month));
@@ -131,10 +100,7 @@
       panel.setAttribute('aria-labelledby', tabs[month].id);
       if (moveFocus) tabs[month].focus();
       render();
-      if (changed) {
-        pendingDirection = 0;
-        swapPlayer();
-      }
+      queuedDirection = 0;
     }
 
     tabs.forEach((tab, index) => {
@@ -155,12 +121,6 @@
     showcase.querySelectorAll('[data-showcase-step]').forEach(button => {
       button.addEventListener('click', () => moveVideo(Number(button.dataset.showcaseStep)));
     });
-
-    expose(player, true);
-    expose(buffer, false);
-    player.addEventListener('load', markBuffered);
-    buffer.addEventListener('load', markBuffered);
-    player.after(buffer);
 
     panel.removeAttribute('aria-label');
     panel.setAttribute('role', 'tabpanel');
