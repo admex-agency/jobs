@@ -10,10 +10,16 @@
     const controls = showcase.querySelector('.showcase-controls');
     const position = controls.querySelector('.showcase-position');
     const clipName = showcase.querySelector('#showcase-clip-name');
-    const player = showcase.querySelector('iframe');
+    const player = showcase.querySelector('.showcase-card iframe');
     const demoUrl = player.getAttribute('src');
     const sideCards = [...showcase.querySelectorAll('.showcase-side')];
-    const clipCount = 10;
+    const prizes = [
+      'Giải Nhất',
+      'Giải Nhì', 'Giải Nhì',
+      'Giải Ba', 'Giải Ba', 'Giải Ba',
+      'Giải Tư', 'Giải Tư', 'Giải Tư', 'Giải Tư'
+    ];
+    const clipCount = prizes.length;
     const selectedClips = tabs.map(() => 0);
     let month = 0;
 
@@ -22,17 +28,18 @@
 
     function render(resetPlayer) {
       const selectedClip = selectedClips[month];
-      const label = 'Video mẫu ' + number(selectedClip);
+      const label = prizes[selectedClip];
 
       clipName.textContent = label;
       position.textContent = number(selectedClip) + ' / ' + clipCount;
-      player.title = label + ', reel của Lam Phượng';
+      player.title = label + ', video ' + number(selectedClip) + ', reel của Lam Phượng';
       if (resetPlayer) player.setAttribute('src', demoUrl);
 
       sideCards.forEach(card => {
-        const neighbor = wrap(selectedClip + Number(card.dataset.showcaseStep), clipCount);
-        card.querySelector('strong').textContent = number(neighbor);
-        card.setAttribute('aria-label', 'Chuyển đến video mẫu ' + number(neighbor));
+        const button = card.querySelector('button');
+        const neighbor = wrap(selectedClip + Number(button.dataset.showcaseStep), clipCount);
+        card.querySelector('figcaption').textContent = prizes[neighbor];
+        button.setAttribute('aria-label', 'Chuyển đến ' + prizes[neighbor] + ', video ' + number(neighbor));
       });
     }
 
